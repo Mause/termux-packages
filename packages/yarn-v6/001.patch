@@ -1881,3 +1881,40 @@ index f1be825c..c73d2380 100644
  rkyv = { workspace = true, features = ["bytecheck"] }
  serde_json = { workspace = true }
  serde_plain = { workspace = true }
+
+From 0aafcaf3b4e64e034c51f26b6abe197adef36b28 Mon Sep 17 00:00:00 2001
+From: Elliana May <me@mause.me>
+Date: Sun, 13 Dec 2026 18:05:26 +0800
+Subject: [PATCH] use native
+
+---
+ packages/zpm-switch/src/http.rs | 2 +-
+ packages/zpm/src/http.rs        | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/packages/zpm-switch/src/http.rs b/packages/zpm-switch/src/http.rs
+index 3e3afe6b..5dd594df 100644
+--- a/packages/zpm-switch/src/http.rs
++++ b/packages/zpm-switch/src/http.rs
+@@ -7,7 +7,7 @@ use crate::errors::Error;
+ 
+ static HTTP_CLIENT: LazyLock<Result<Client, Error>> = LazyLock::new(|| {
+     let client = reqwest::Client::builder()
+-        .use_rustls_tls()
++        .use_native_tls()
+         .build()?;
+ 
+     Ok(client)
+diff --git a/packages/zpm/src/http.rs b/packages/zpm/src/http.rs
+index c13f6377..c343ecd1 100644
+--- a/packages/zpm/src/http.rs
++++ b/packages/zpm/src/http.rs
+@@ -416,7 +416,7 @@ impl<'a> HttpRequest<'a> {
+ impl HttpClient {
+     fn build_client(options: &ClientOptions, network_settings: Option<&NetworkSettings>) -> Result<Client, Error> {
+         let mut client_builder = reqwest::Client::builder()
+-            .use_rustls_tls()
++            .use_native_tls()
+ 
+             // Connection pooling settings
+             .pool_max_idle_per_host(options.network_concurrency)
