@@ -14,6 +14,7 @@ TERMUX_PKG_AUTO_UPDATE=true
 termux_step_pre_configure() {
 	termux_setup_rust
 	TERMUX_PKG_SRCDIR+="/packages/zpm"
+	TERMUX_PKG_BUILDDIR="$TERMUX_PKG_SRCDIR"
 }
 
 # Termux will not package yarn-berry
