@@ -268,10 +268,10 @@ index b47c1493..b9849419 100644
      Other(String),
  }
 diff --git a/packages/zpm/Cargo.toml b/packages/zpm/Cargo.toml
-index b1bdacac..d6877367 100644
+index b1bdacac..b084f038 100644
 --- a/packages/zpm/Cargo.toml
 +++ b/packages/zpm/Cargo.toml
-@@ -37,8 +37,13 @@ rkyv = { workspace = true, features = ["bytecheck"] }
+@@ -37,8 +37,12 @@ rkyv = { workspace = true, features = ["bytecheck"] }
  pep-508 = { workspace = true }
  pep440_rs = { workspace = true }
  toml_edit = "0.25"
@@ -279,7 +279,6 @@ index b1bdacac..d6877367 100644
  regex = { workspace = true }
 +reqwest = { workspace = true, default-features = false, features = [
 +  "gzip",
-+  "hickory-dns",
 +  "http2",
 +  "native-tls",
 +] }
