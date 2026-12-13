@@ -1,6 +1,6 @@
 TERMUX_PKG_HOMEPAGE=https://v6.yarnpkg.com/lang/en/
 TERMUX_PKG_DESCRIPTION="Fast, reliable, and secure dependency management"
-TERMUX_PKG_LICENSE="BSD 2-Clause"
+TERMUX_PKG_LICENSE="GPL-3.0-only"
 TERMUX_PKG_MAINTAINER="@termux"
 TERMUX_PKG_VERSION="6.0.0-rc.24"
 TERMUX_PKG_SRCURL="https://github.com/yarnpkg/zpm/archive/refs/tags/v${TERMUX_PKG_VERSION}.tar.gz"
