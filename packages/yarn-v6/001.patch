@@ -1,3 +1,227 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index b53e9f67..c77e223c 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1455,6 +1455,12 @@ dependencies = [
+  "regex-syntax 0.8.10",
+ ]
+ 
++[[package]]
++name = "fastrand"
++version = "2.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
++
+ [[package]]
+ name = "faststr"
+ version = "0.2.34"
+@@ -1528,6 +1534,21 @@ version = "0.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+ 
++[[package]]
++name = "foreign-types"
++version = "0.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1"
++dependencies = [
++ "foreign-types-shared",
++]
++
++[[package]]
++name = "foreign-types-shared"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
++
+ [[package]]
+ name = "form_urlencoded"
+ version = "1.2.2"
+@@ -2006,6 +2027,22 @@ dependencies = [
+  "tower-service",
+ ]
+ 
++[[package]]
++name = "hyper-tls"
++version = "0.6.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "70206fc6890eaca9fde8a0bf71caa2ddfc9fe045ac9e5c70df101a7dbde866e0"
++dependencies = [
++ "bytes",
++ "http-body-util",
++ "hyper",
++ "hyper-util",
++ "native-tls",
++ "tokio",
++ "tokio-native-tls",
++ "tower-service",
++]
++
+ [[package]]
+ name = "hyper-util"
+ version = "0.1.20"
+@@ -2676,6 +2713,23 @@ dependencies = [
+  "syn 2.0.117",
+ ]
+ 
++[[package]]
++name = "native-tls"
++version = "0.2.18"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "465500e14ea162429d264d44189adc38b199b62b1c21eea9f69e4b73cb03bbf2"
++dependencies = [
++ "libc",
++ "log",
++ "openssl",
++ "openssl-probe",
++ "openssl-sys",
++ "schannel",
++ "security-framework",
++ "security-framework-sys",
++ "tempfile",
++]
++
+ [[package]]
+ name = "ndk-context"
+ version = "0.1.1"
+@@ -2856,12 +2910,49 @@ dependencies = [
+  "pathdiff",
+ ]
+ 
++[[package]]
++name = "openssl"
++version = "0.10.82"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2"
++dependencies = [
++ "bitflags 2.11.1",
++ "cfg-if",
++ "foreign-types",
++ "libc",
++ "openssl-macros",
++ "openssl-sys",
++]
++
++[[package]]
++name = "openssl-macros"
++version = "0.1.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "69b95b14a57dba1226deefbd9a1199f14bd1e8fbe47f87166ce2af627c8f7842"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 3.0.10",
++]
++
+ [[package]]
+ name = "openssl-probe"
+ version = "0.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe"
+ 
++[[package]]
++name = "openssl-sys"
++version = "0.9.118"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
++dependencies = [
++ "cc",
++ "libc",
++ "pkg-config",
++ "vcpkg",
++]
++
+ [[package]]
+ name = "opentelemetry"
+ version = "0.32.0"
+@@ -3715,9 +3806,11 @@ dependencies = [
+  "http-body-util",
+  "hyper",
+  "hyper-rustls",
++ "hyper-tls",
+  "hyper-util",
+  "js-sys",
+  "log",
++ "native-tls",
+  "once_cell",
+  "percent-encoding",
+  "pin-project-lite",
+@@ -3727,6 +3820,7 @@ dependencies = [
+  "rustls-platform-verifier",
+  "sync_wrapper",
+  "tokio",
++ "tokio-native-tls",
+  "tokio-rustls",
+  "tower",
+  "tower-http",
+@@ -4532,6 +4626,17 @@ dependencies = [
+  "unicode-ident",
+ ]
+ 
++[[package]]
++name = "syn"
++version = "3.0.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "unicode-ident",
++]
++
+ [[package]]
+ name = "sync_wrapper"
+ version = "1.0.2"
+@@ -4579,6 +4684,19 @@ version = "0.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7b2093cf4c8eb1e67749a6762251bc9cd836b6fc171623bd0a9d324d37af2417"
+ 
++[[package]]
++name = "tempfile"
++version = "3.27.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
++dependencies = [
++ "fastrand",
++ "getrandom 0.3.4",
++ "once_cell",
++ "rustix 1.1.4",
++ "windows-sys 0.52.0",
++]
++
+ [[package]]
+ name = "termcolor"
+ version = "1.4.1"
+@@ -4776,6 +4894,16 @@ dependencies = [
+  "syn 2.0.117",
+ ]
+ 
++[[package]]
++name = "tokio-native-tls"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bbae76ab933c85776efabc971569dd6119c580d8f5d448769dec1764bf796ef2"
++dependencies = [
++ "native-tls",
++ "tokio",
++]
++
+ [[package]]
+ name = "tokio-rustls"
+ version = "0.26.4"
+@@ -5141,6 +5269,12 @@ version = "0.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
+ 
++[[package]]
++name = "vcpkg"
++version = "0.2.15"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
++
+ [[package]]
+ name = "version-ranges"
+ version = "0.1.3"
 diff --git a/packages/zpm-utils/src/system.rs b/packages/zpm-utils/src/system.rs
 index b47c1493..b9849419 100644
 --- a/packages/zpm-utils/src/system.rs
@@ -43,3 +267,22 @@ index b47c1493..b9849419 100644
      #[fallback]
      Other(String),
  }
+diff --git a/packages/zpm/Cargo.toml b/packages/zpm/Cargo.toml
+index b1bdacac..d6877367 100644
+--- a/packages/zpm/Cargo.toml
++++ b/packages/zpm/Cargo.toml
+@@ -37,8 +37,13 @@ rkyv = { workspace = true, features = ["bytecheck"] }
+ pep-508 = { workspace = true }
+ pep440_rs = { workspace = true }
+ toml_edit = "0.25"
+-reqwest = { workspace = true, default-features = false, features = ["gzip", "http2", "hickory-dns", "rustls"] }
+ regex = { workspace = true }
++reqwest = { workspace = true, default-features = false, features = [
++  "gzip",
++  "hickory-dns",
++  "http2",
++  "native-tls",
++] }
+ rust-ini = { workspace = true }
+ serde-spdx = { workspace = true }
+ serde_with = { workspace = true }
