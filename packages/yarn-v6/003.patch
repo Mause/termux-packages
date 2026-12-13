@@ -1,0 +1,19 @@
+commit 81ca7d042cd232984b0f7aa7d9c24f00878e9ee3
+Author: Elliana May <me@mause.me>
+Date:   Sun Dec 13 16:27:05 2026 +0800
+
+    drop system config feature
+
+diff --git a/packages/zpm/Cargo.toml b/packages/zpm/Cargo.toml
+index b084f038..bb1e9fd1 100644
+--- a/packages/zpm/Cargo.toml
++++ b/packages/zpm/Cargo.toml
+@@ -72,7 +72,7 @@ zpm-tasks = { workspace = true }
+ zpm-utils = { workspace = true }
+ brotli = { workspace = true }
+ env_logger = { workspace = true }
+-hickory-resolver = { workspace = true }
++hickory-resolver = { workspace = true, default-features = false, features = ["tokio"] }
+ indexmap = { workspace = true, features = ["serde"]}
+ interprocess = { workspace = true, features = ["tokio"] }
+ sha1 = { workspace = true }
