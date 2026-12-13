@@ -11,6 +11,10 @@ TERMUX_PKG_ANTI_BUILD_DEPENDS="nodejs, nodejs-lts"
 TERMUX_PKG_BUILD_IN_SRC=true
 TERMUX_PKG_AUTO_UPDATE=true
 
+termux_step_pre_configure() {
+	termux_setup_rust
+}
+
 # Termux will not package yarn-berry
 # https://github.com/termux/termux-packages/issues/19407
 # https://github.com/yarnpkg/berry/discussions/5629#discussioncomment-6593555
