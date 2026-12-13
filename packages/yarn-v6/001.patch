@@ -1,4 +1,4 @@
-From edf3251cbd1e17de0d3d897f89149e9ba5e9ccbf Mon Sep 17 00:00:00 2001
+From 6315ec0fa5d6d075beb451d75a3fd4610b25fca8 Mon Sep 17 00:00:00 2001
 From: Elliana May <me@mause.me>
 Date: Sun, 13 Dec 2026 15:45:54 +0800
 Subject: [PATCH] add android enums
@@ -53,7 +53,7 @@ index b47c1493..b9849419 100644
      Other(String),
  }
 
-From ba65150dc6baa9fff2c9be0d646e9be5653af96b Mon Sep 17 00:00:00 2001
+From a184bfcb8cdf91e32908b0006b22c0219e5f6db8 Mon Sep 17 00:00:00 2001
 From: Elliana May <me@mause.me>
 Date: Sun, 13 Dec 2026 15:46:11 +0800
 Subject: [PATCH] swap TLS impl
@@ -64,10 +64,10 @@ Subject: [PATCH] swap TLS impl
  2 files changed, 139 insertions(+), 1 deletion(-)
 
 diff --git a/Cargo.lock b/Cargo.lock
-index b53e9f67..c77e223c 100644
+index ef6b0539..84472d16 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -1455,6 +1455,12 @@ dependencies = [
+@@ -1338,6 +1338,12 @@ dependencies = [
   "regex-syntax 0.8.10",
  ]
  
@@ -80,7 +80,7 @@ index b53e9f67..c77e223c 100644
  [[package]]
  name = "faststr"
  version = "0.2.34"
-@@ -1528,6 +1534,21 @@ version = "0.1.5"
+@@ -1400,6 +1406,21 @@ version = "0.1.5"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
  
@@ -102,7 +102,7 @@ index b53e9f67..c77e223c 100644
  [[package]]
  name = "form_urlencoded"
  version = "1.2.2"
-@@ -2006,6 +2027,22 @@ dependencies = [
+@@ -1878,6 +1899,22 @@ dependencies = [
   "tower-service",
  ]
  
@@ -125,8 +125,8 @@ index b53e9f67..c77e223c 100644
  [[package]]
  name = "hyper-util"
  version = "0.1.20"
-@@ -2676,6 +2713,23 @@ dependencies = [
-  "syn 2.0.117",
+@@ -2548,6 +2585,23 @@ dependencies = [
+  "syn",
  ]
  
 +[[package]]
@@ -149,7 +149,7 @@ index b53e9f67..c77e223c 100644
  [[package]]
  name = "ndk-context"
  version = "0.1.1"
-@@ -2856,12 +2910,49 @@ dependencies = [
+@@ -2728,12 +2782,49 @@ dependencies = [
   "pathdiff",
  ]
  
@@ -199,7 +199,7 @@ index b53e9f67..c77e223c 100644
  [[package]]
  name = "opentelemetry"
  version = "0.32.0"
-@@ -3715,9 +3806,11 @@ dependencies = [
+@@ -3557,9 +3648,11 @@ dependencies = [
   "http-body-util",
   "hyper",
   "hyper-rustls",
@@ -211,7 +211,7 @@ index b53e9f67..c77e223c 100644
   "once_cell",
   "percent-encoding",
   "pin-project-lite",
-@@ -3727,6 +3820,7 @@ dependencies = [
+@@ -3569,6 +3662,7 @@ dependencies = [
   "rustls-platform-verifier",
   "sync_wrapper",
   "tokio",
@@ -219,7 +219,7 @@ index b53e9f67..c77e223c 100644
   "tokio-rustls",
   "tower",
   "tower-http",
-@@ -4532,6 +4626,17 @@ dependencies = [
+@@ -4282,6 +4376,17 @@ dependencies = [
   "unicode-ident",
  ]
  
@@ -237,7 +237,7 @@ index b53e9f67..c77e223c 100644
  [[package]]
  name = "sync_wrapper"
  version = "1.0.2"
-@@ -4579,6 +4684,19 @@ version = "0.2.0"
+@@ -4329,6 +4434,19 @@ version = "0.2.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "7b2093cf4c8eb1e67749a6762251bc9cd836b6fc171623bd0a9d324d37af2417"
  
@@ -257,8 +257,8 @@ index b53e9f67..c77e223c 100644
  [[package]]
  name = "termcolor"
  version = "1.4.1"
-@@ -4776,6 +4894,16 @@ dependencies = [
-  "syn 2.0.117",
+@@ -4526,6 +4644,16 @@ dependencies = [
+  "syn",
  ]
  
 +[[package]]
@@ -274,7 +274,7 @@ index b53e9f67..c77e223c 100644
  [[package]]
  name = "tokio-rustls"
  version = "0.26.4"
-@@ -5141,6 +5269,12 @@ version = "0.1.1"
+@@ -4880,6 +5008,12 @@ version = "0.1.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
  
@@ -288,10 +288,10 @@ index b53e9f67..c77e223c 100644
  name = "version-ranges"
  version = "0.1.3"
 diff --git a/packages/zpm/Cargo.toml b/packages/zpm/Cargo.toml
-index b1bdacac..b084f038 100644
+index a62e3138..02123d0d 100644
 --- a/packages/zpm/Cargo.toml
 +++ b/packages/zpm/Cargo.toml
-@@ -37,8 +37,12 @@ rkyv = { workspace = true, features = ["bytecheck"] }
+@@ -35,8 +35,12 @@ rkyv = { workspace = true, features = ["bytecheck"] }
  pep-508 = { workspace = true }
  pep440_rs = { workspace = true }
  toml_edit = "0.25"
@@ -303,10 +303,10 @@ index b1bdacac..b084f038 100644
 +  "native-tls",
 +] }
  rust-ini = { workspace = true }
- serde-spdx = { workspace = true }
  serde_with = { workspace = true }
+ serde_yaml = { workspace = true }
 
-From d06f4825e86afecb398c9b941993e7e919e69d25 Mon Sep 17 00:00:00 2001
+From 939e0a378cb9eba49f2c41eb2de8e724ef907488 Mon Sep 17 00:00:00 2001
 From: Elliana May <me@mause.me>
 Date: Sun, 13 Dec 2026 16:20:13 +0800
 Subject: [PATCH] arm
@@ -340,7 +340,7 @@ index b9849419..fd0ca40a 100644
      Wasm64,
  
 
-From 940c2ae5787c3ea32971c28dd17b8eed7a2d9387 Mon Sep 17 00:00:00 2001
+From a1b8b50365f103cb16cf2ba481bf17a0a48e020a Mon Sep 17 00:00:00 2001
 From: Elliana May <me@mause.me>
 Date: Sun, 13 Dec 2026 16:27:05 +0800
 Subject: [PATCH] drop system config feature
@@ -351,10 +351,10 @@ Subject: [PATCH] drop system config feature
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/Cargo.toml b/Cargo.toml
-index 06af8dec..659a5305 100644
+index 525d6588..d1cac05c 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -62,7 +62,7 @@ futures = "0.3.30"
+@@ -59,7 +59,7 @@ futures = "0.3.30"
  git-url-parse = "0.4.5"
  globset = "0.4.16"
  hex = "0.4.3"
@@ -364,10 +364,10 @@ index 06af8dec..659a5305 100644
  http-body-util = "0.1"
  hyper = { version = "1", features = ["server", "http1"] }
 diff --git a/packages/zpm/Cargo.toml b/packages/zpm/Cargo.toml
-index b084f038..bb1e9fd1 100644
+index 02123d0d..4dd62024 100644
 --- a/packages/zpm/Cargo.toml
 +++ b/packages/zpm/Cargo.toml
-@@ -72,7 +72,7 @@ zpm-tasks = { workspace = true }
+@@ -68,7 +68,7 @@ zpm-tasks = { workspace = true }
  zpm-utils = { workspace = true }
  brotli = { workspace = true }
  env_logger = { workspace = true }
@@ -377,7 +377,7 @@ index b084f038..bb1e9fd1 100644
  interprocess = { workspace = true, features = ["tokio"] }
  sha1 = { workspace = true }
 
-From 482e4d46b69c0af2c46c0b5f77b11e317ce18b83 Mon Sep 17 00:00:00 2001
+From bd4afa754575fe2cd955870856588790c9ec4026 Mon Sep 17 00:00:00 2001
 From: Elliana May <me@mause.me>
 Date: Sun, 13 Dec 2026 17:11:08 +0800
 Subject: [PATCH] rm hickory
@@ -390,10 +390,10 @@ Subject: [PATCH] rm hickory
  4 files changed, 70 deletions(-)
 
 diff --git a/Cargo.lock b/Cargo.lock
-index c77e223c..6621a453 100644
+index 84472d16..8154192e 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -6019,7 +6019,6 @@ dependencies = [
+@@ -5751,7 +5751,6 @@ dependencies = [
   "git-url-parse",
   "globset",
   "hex",
@@ -402,10 +402,10 @@ index c77e223c..6621a453 100644
   "http-body-util",
   "hyper",
 diff --git a/Cargo.toml b/Cargo.toml
-index 659a5305..1f893639 100644
+index d1cac05c..929a4db1 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -62,7 +62,6 @@ futures = "0.3.30"
+@@ -59,7 +59,6 @@ futures = "0.3.30"
  git-url-parse = "0.4.5"
  globset = "0.4.16"
  hex = "0.4.3"
@@ -414,10 +414,10 @@ index 659a5305..1f893639 100644
  http-body-util = "0.1"
  hyper = { version = "1", features = ["server", "http1"] }
 diff --git a/packages/zpm/Cargo.toml b/packages/zpm/Cargo.toml
-index bb1e9fd1..af689e1a 100644
+index 4dd62024..60004375 100644
 --- a/packages/zpm/Cargo.toml
 +++ b/packages/zpm/Cargo.toml
-@@ -72,7 +72,6 @@ zpm-tasks = { workspace = true }
+@@ -68,7 +68,6 @@ zpm-tasks = { workspace = true }
  zpm-utils = { workspace = true }
  brotli = { workspace = true }
  env_logger = { workspace = true }
@@ -511,21 +511,30 @@ index a92e7b66..c13f6377 100644
  /// clients themselves can be built lazily.
  #[derive(Debug, Clone)]
 
-From 228c301bce2b4a5a48b034ba702057c454962216 Mon Sep 17 00:00:00 2001
+From 7d3aa517d78005fdf48eb97fbe68ba29a74f12d8 Mon Sep 17 00:00:00 2001
 From: Elliana May <me@mause.me>
 Date: Sun, 13 Dec 2026 17:15:36 +0800
 Subject: [PATCH] swap reqwest in yarn switch
 
 ---
- Cargo.lock                     | 580 +--------------------------------
+ Cargo.lock                     | 666 +++------------------------------
  packages/zpm-switch/Cargo.toml |   2 +-
- 2 files changed, 19 insertions(+), 563 deletions(-)
+ 2 files changed, 62 insertions(+), 606 deletions(-)
 
 diff --git a/Cargo.lock b/Cargo.lock
-index 6621a453..38521213 100644
+index 8154192e..a292469b 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -228,29 +228,6 @@ version = "1.5.0"
+@@ -203,7 +203,7 @@ checksum = "9035ad2d096bed7955a320ee7e2230574d28fd3c3a0f186cbea1ff3c7eed5dbb"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -218,29 +218,6 @@ version = "1.5.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
  
@@ -555,7 +564,16 @@ index 6621a453..38521213 100644
  [[package]]
  name = "base16ct"
  version = "0.2.0"
-@@ -417,8 +394,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -370,7 +347,7 @@ checksum = "89385e82b5d1821d2219e0b095efa2cc1f246cbf99080f3be46a1a85c0d392d9"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -401,8 +378,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "43c5703da9466b66a946814e1adf53ea2c90f10063b86290cc9eb67ce3478a20"
  dependencies = [
   "find-msvc-tools",
@@ -564,7 +582,7 @@ index 6621a453..38521213 100644
   "shlex",
  ]
  
-@@ -434,17 +409,6 @@ version = "0.2.1"
+@@ -418,17 +393,6 @@ version = "0.2.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724"
  
@@ -582,10 +600,13 @@ index 6621a453..38521213 100644
  [[package]]
  name = "chrono"
  version = "0.4.44"
-@@ -541,15 +505,6 @@ dependencies = [
-  "syn 2.0.117",
- ]
- 
+@@ -522,16 +486,7 @@ dependencies = [
+  "proc-macro2",
+  "quote",
+  "regex",
+- "syn",
+-]
+-
 -[[package]]
 -name = "cmake"
 -version = "0.1.58"
@@ -593,12 +614,20 @@ index 6621a453..38521213 100644
 -checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
 -dependencies = [
 - "cc",
--]
--
++ "syn 2.0.117",
+ ]
+ 
  [[package]]
- name = "codspeed"
- version = "4.5.0"
-@@ -635,16 +590,6 @@ dependencies = [
+@@ -576,7 +531,7 @@ dependencies = [
+  "proc-macro-crate",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -619,16 +574,6 @@ dependencies = [
   "windows-sys 0.61.2",
  ]
  
@@ -615,7 +644,7 @@ index 6621a453..38521213 100644
  [[package]]
  name = "compact_str"
  version = "0.9.1"
-@@ -710,7 +655,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -694,7 +639,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "33e2a781ebdf4467d1428dc4593067825fb646f6871475098d8577421af73558"
  dependencies = [
   "cfg-if",
@@ -624,7 +653,7 @@ index 6621a453..38521213 100644
   "proptest",
   "serde_core",
  ]
-@@ -777,16 +722,6 @@ dependencies = [
+@@ -761,16 +706,6 @@ dependencies = [
   "unicode-segmentation",
  ]
  
@@ -641,7 +670,7 @@ index 6621a453..38521213 100644
  [[package]]
  name = "core-foundation"
  version = "0.10.1"
-@@ -812,15 +747,6 @@ dependencies = [
+@@ -796,15 +731,6 @@ dependencies = [
   "libc",
  ]
  
@@ -657,7 +686,7 @@ index 6621a453..38521213 100644
  [[package]]
  name = "crc32fast"
  version = "1.5.0"
-@@ -830,12 +756,6 @@ dependencies = [
+@@ -814,12 +740,6 @@ dependencies = [
   "cfg-if",
  ]
  
@@ -670,7 +699,61 @@ index 6621a453..38521213 100644
  [[package]]
  name = "crossbeam-channel"
  version = "0.5.15"
-@@ -1283,12 +1203,6 @@ version = "0.15.7"
+@@ -989,7 +909,7 @@ dependencies = [
+  "ident_case",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -1002,7 +922,7 @@ dependencies = [
+  "proc-macro2",
+  "quote",
+  "strsim",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -1013,7 +933,7 @@ checksum = "d38308df82d1080de0afee5d069fa14b0326a88c14f15c5ccda35b4a6c414c81"
+ dependencies = [
+  "darling_core 0.21.3",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -1024,7 +944,7 @@ checksum = "ac3984ec7bd6cfa798e62b4a642426a5be0e68f9401cfc2a01e3fa9ea2fcdb8d"
+ dependencies = [
+  "darling_core 0.23.0",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -1131,7 +1051,7 @@ checksum = "97369cbbc041bc366949bc74d34658d6cda5621039731c6310521892a3a20ae0"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -1142,7 +1062,7 @@ checksum = "8dc51d98e636f5e3b0759a39257458b22619cac7e96d932da6eeb052891bb67c"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -1166,12 +1086,6 @@ version = "0.15.7"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "1aaf95b3e5c8f23aa320147307562d361db0ae0d51242340f558153b4eb2439b"
  
@@ -683,7 +766,25 @@ index 6621a453..38521213 100644
  [[package]]
  name = "dyn-clone"
  version = "1.0.20"
-@@ -1558,12 +1472,6 @@ dependencies = [
+@@ -1253,7 +1167,7 @@ checksum = "f282cfdfe92516eb26c2af8589c274c7c17681f5ecc03c18255fe741c6aa64eb"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -1274,7 +1188,7 @@ dependencies = [
+  "darling 0.21.3",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -1430,12 +1344,6 @@ dependencies = [
   "percent-encoding",
  ]
  
@@ -696,7 +797,16 @@ index 6621a453..38521213 100644
  [[package]]
  name = "fsevent-sys"
  version = "4.1.0"
-@@ -1700,10 +1608,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1516,7 +1424,7 @@ checksum = "e835b70203e41293343137df5c0664546da5745f82ec9b84d40be8336958447b"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -1572,10 +1480,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
  dependencies = [
   "cfg-if",
@@ -707,7 +817,7 @@ index 6621a453..38521213 100644
  ]
  
  [[package]]
-@@ -1713,11 +1619,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -1585,11 +1491,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
  dependencies = [
   "cfg-if",
@@ -719,7 +829,7 @@ index 6621a453..38521213 100644
  ]
  
  [[package]]
-@@ -1729,7 +1633,6 @@ dependencies = [
+@@ -1601,7 +1505,6 @@ dependencies = [
   "cfg-if",
   "libc",
   "r-efi 6.0.0",
@@ -727,7 +837,7 @@ index 6621a453..38521213 100644
   "wasip2",
   "wasip3",
  ]
-@@ -1866,76 +1769,6 @@ version = "0.4.3"
+@@ -1738,76 +1641,6 @@ version = "0.4.3"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
  
@@ -804,7 +914,7 @@ index 6621a453..38521213 100644
  [[package]]
  name = "hmac"
  version = "0.12.1"
-@@ -2281,27 +2114,11 @@ dependencies = [
+@@ -2153,27 +1986,11 @@ dependencies = [
   "windows-sys 0.61.2",
  ]
  
@@ -832,7 +942,16 @@ index 6621a453..38521213 100644
  
  [[package]]
  name = "iri-string"
-@@ -2412,65 +2229,6 @@ dependencies = [
+@@ -2266,7 +2083,7 @@ checksum = "2a8c8b344124222efd714b73bb41f8b5120b27a7cc1c75593a6ff768d9d05aa4"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -2284,65 +2101,6 @@ dependencies = [
   "jiff-tzdb",
  ]
  
@@ -863,7 +982,7 @@ index 6621a453..38521213 100644
 - "quote",
 - "rustc_version",
 - "simd_cesu8",
-- "syn 2.0.117",
+- "syn",
 -]
 -
 -[[package]]
@@ -882,7 +1001,7 @@ index 6621a453..38521213 100644
 -checksum = "38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264"
 -dependencies = [
 - "quote",
-- "syn 2.0.117",
+- "syn",
 -]
 -
 -[[package]]
@@ -898,7 +1017,7 @@ index 6621a453..38521213 100644
  [[package]]
  name = "js-sys"
  version = "0.3.95"
-@@ -2618,12 +2376,6 @@ version = "0.4.29"
+@@ -2490,12 +2248,6 @@ version = "0.4.29"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
  
@@ -911,7 +1030,7 @@ index 6621a453..38521213 100644
  [[package]]
  name = "memchr"
  version = "2.8.0"
-@@ -2676,23 +2428,6 @@ dependencies = [
+@@ -2548,23 +2300,6 @@ dependencies = [
   "windows-sys 0.61.2",
  ]
  
@@ -935,7 +1054,16 @@ index 6621a453..38521213 100644
  [[package]]
  name = "munge"
  version = "0.4.7"
-@@ -2730,12 +2465,6 @@ dependencies = [
+@@ -2582,7 +2317,7 @@ checksum = "4568f25ccbd45ab5d5603dc34318c1ec56b117531781260002151b8530a9f931"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -2602,12 +2337,6 @@ dependencies = [
   "tempfile",
  ]
  
@@ -948,7 +1076,7 @@ index 6621a453..38521213 100644
  [[package]]
  name = "nibble_vec"
  version = "0.1.0"
-@@ -2888,10 +2617,6 @@ name = "once_cell"
+@@ -2760,10 +2489,6 @@ name = "once_cell"
  version = "1.21.4"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
@@ -959,7 +1087,7 @@ index 6621a453..38521213 100644
  
  [[package]]
  name = "once_cell_polyfill"
-@@ -3022,7 +2747,7 @@ dependencies = [
+@@ -2894,7 +2619,7 @@ dependencies = [
   "opentelemetry",
   "percent-encoding",
   "portable-atomic",
@@ -968,7 +1096,16 @@ index 6621a453..38521213 100644
   "thiserror 2.0.18",
  ]
  
-@@ -3311,17 +3036,6 @@ dependencies = [
+@@ -2935,7 +2660,7 @@ dependencies = [
+  "proc-macro2",
+  "proc-macro2-diagnostics",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -3164,17 +2889,6 @@ dependencies = [
   "termtree",
  ]
  
@@ -986,7 +1123,25 @@ index 6621a453..38521213 100644
  [[package]]
  name = "pretty_assertions"
  version = "1.4.1"
-@@ -3401,7 +3115,7 @@ checksum = "4b45fcc2344c680f5025fe57779faef368840d0bd1f42f216291f0dc4ace4744"
+@@ -3192,7 +2906,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
+ dependencies = [
+  "proc-macro2",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -3241,7 +2955,7 @@ checksum = "af066a9c399a26e020ada66a034357a868728e72cd426f3adcd35f80d88d88c8"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+  "version_check",
+  "yansi",
+ ]
+@@ -3254,7 +2968,7 @@ checksum = "4b45fcc2344c680f5025fe57779faef368840d0bd1f42f216291f0dc4ace4744"
  dependencies = [
   "bitflags 2.11.1",
   "num-traits",
@@ -995,8 +1150,26 @@ index 6621a453..38521213 100644
   "rand_chacha",
   "rand_xorshift",
   "regex-syntax 0.8.10",
-@@ -3486,62 +3200,6 @@ dependencies = [
-  "thiserror 2.0.18",
+@@ -3281,7 +2995,7 @@ dependencies = [
+  "itertools 0.14.0",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -3311,7 +3025,7 @@ checksum = "7347867d0a7e1208d93b46767be83e2b8f978c3dad35f775ac8d8847551d6fe1"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -3328,62 +3042,6 @@ dependencies = [
+  "version-ranges",
  ]
  
 -[[package]]
@@ -1058,7 +1231,7 @@ index 6621a453..38521213 100644
  [[package]]
  name = "quote"
  version = "1.0.45"
-@@ -3592,17 +3250,6 @@ dependencies = [
+@@ -3434,17 +3092,6 @@ dependencies = [
   "rand_core 0.9.5",
  ]
  
@@ -1076,7 +1249,7 @@ index 6621a453..38521213 100644
  [[package]]
  name = "rand_chacha"
  version = "0.9.0"
-@@ -3631,12 +3278,6 @@ dependencies = [
+@@ -3473,12 +3120,6 @@ dependencies = [
   "getrandom 0.3.4",
  ]
  
@@ -1089,7 +1262,16 @@ index 6621a453..38521213 100644
  [[package]]
  name = "rand_xorshift"
  version = "0.4.0"
-@@ -3800,7 +3441,6 @@ dependencies = [
+@@ -3560,7 +3201,7 @@ checksum = "b7186006dcb21920990093f30e3dea63b7d6e977bf1256be20c3563a5db070da"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -3642,7 +3283,6 @@ dependencies = [
   "futures-core",
   "futures-util",
   "h2",
@@ -1097,7 +1279,7 @@ index 6621a453..38521213 100644
   "http",
   "http-body",
   "http-body-util",
-@@ -3811,17 +3451,12 @@ dependencies = [
+@@ -3653,17 +3293,12 @@ dependencies = [
   "js-sys",
   "log",
   "native-tls",
@@ -1115,7 +1297,7 @@ index 6621a453..38521213 100644
   "tower",
   "tower-http",
   "tower-service",
-@@ -3831,12 +3466,6 @@ dependencies = [
+@@ -3673,12 +3308,6 @@ dependencies = [
   "web-sys",
  ]
  
@@ -1128,7 +1310,25 @@ index 6621a453..38521213 100644
  [[package]]
  name = "rfc6979"
  version = "0.4.0"
-@@ -3977,7 +3606,6 @@ version = "0.23.38"
+@@ -3730,7 +3359,7 @@ checksum = "8100bb34c0a1d0f907143db3149e6b4eea3c33b9ee8b189720168e818303986f"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -3758,7 +3387,7 @@ dependencies = [
+  "regex",
+  "relative-path",
+  "rustc_version",
+- "syn",
++ "syn 2.0.117",
+  "unicode-ident",
+ ]
+ 
+@@ -3819,7 +3448,6 @@ version = "0.23.38"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "69f9466fb2c14ea04357e91413efb882e2a6d4a406e625449bc0a5d360d53a21"
  dependencies = [
@@ -1136,7 +1336,7 @@ index 6621a453..38521213 100644
   "once_cell",
   "rustls-pki-types",
   "rustls-webpki",
-@@ -3985,62 +3613,21 @@ dependencies = [
+@@ -3827,62 +3455,21 @@ dependencies = [
   "zeroize",
  ]
  
@@ -1199,7 +1399,7 @@ index 6621a453..38521213 100644
   "ring",
   "rustls-pki-types",
   "untrusted",
-@@ -4154,7 +3741,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -3969,7 +3556,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "b7f4bc775c73d9a02cde8bf7b2ec4c9d12743edf609006c7facc23998404cd1d"
  dependencies = [
   "bitflags 2.11.1",
@@ -1208,7 +1408,25 @@ index 6621a453..38521213 100644
   "core-foundation-sys",
   "libc",
   "security-framework-sys",
-@@ -4309,7 +3896,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -4018,7 +3605,7 @@ checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -4083,7 +3670,7 @@ dependencies = [
+  "darling 0.23.0",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -4106,7 +3693,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "e3bf829a2d51ab4a5ddf1352d8470c140cadc8301b2ae1789db023f01cedd6ba"
  dependencies = [
   "cfg-if",
@@ -1217,7 +1435,7 @@ index 6621a453..38521213 100644
   "digest",
  ]
  
-@@ -4326,7 +3913,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -4117,7 +3704,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
  dependencies = [
   "cfg-if",
@@ -1226,7 +1444,7 @@ index 6621a453..38521213 100644
   "digest",
  ]
  
-@@ -4407,16 +3994,6 @@ version = "0.3.9"
+@@ -4198,16 +3785,6 @@ version = "0.3.9"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "703d5c7ef118737c72f1af64ad2f6f8c5e1921f818cdcb97b8fe6fc69bf66214"
  
@@ -1243,10 +1461,22 @@ index 6621a453..38521213 100644
  [[package]]
  name = "simdutf8"
  version = "0.1.5"
-@@ -4657,33 +4234,6 @@ dependencies = [
-  "syn 2.0.117",
+@@ -4356,7 +3933,7 @@ dependencies = [
+  "heck 0.5.0",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
  ]
  
+ [[package]]
+@@ -4404,36 +3981,9 @@ checksum = "728a70f3dbaf5bab7f0c4b1ac8d7ae5ea60a4b5549c8a5914361c99147a709d2"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
+-]
+-
 -[[package]]
 -name = "system-configuration"
 -version = "0.7.0"
@@ -1266,8 +1496,9 @@ index 6621a453..38521213 100644
 -dependencies = [
 - "core-foundation-sys",
 - "libc",
--]
--
++ "syn 2.0.117",
+ ]
+ 
 -[[package]]
 -name = "tagptr"
 -version = "0.2.0"
@@ -1277,7 +1508,52 @@ index 6621a453..38521213 100644
  [[package]]
  name = "tempfile"
  version = "3.27.0"
-@@ -5133,7 +4683,7 @@ dependencies = [
+@@ -4498,7 +4048,7 @@ checksum = "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -4509,7 +4059,7 @@ checksum = "ebc4ee7f67670e9b64d05fa4253e753e016c6c95ff35b89b7941d6b856dec1d5"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -4641,7 +4191,7 @@ checksum = "385a6cb71ab9ab790c5fe8d67f1645e6c450a7ce006a33de03daa956cf70a496"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -4856,7 +4406,7 @@ checksum = "0e9d8656589772eeec2cf7a8264d9cda40fb28b9bc53118ceb9e8c07f8f38730"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+  "termcolor",
+ ]
+ 
+@@ -4868,7 +4418,7 @@ checksum = "38d90eea51bc7988ef9e674bf80a85ba6804739e535e9cab48e4bb34a8b652aa"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+  "termcolor",
+ ]
+ 
+@@ -4883,7 +4433,7 @@ dependencies = [
   "http",
   "httparse",
   "log",
@@ -1286,7 +1562,16 @@ index 6621a453..38521213 100644
   "sha1",
   "thiserror 2.0.18",
   "utf-8",
-@@ -5465,15 +5015,6 @@ dependencies = [
+@@ -5123,7 +4673,7 @@ dependencies = [
+  "bumpalo",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+  "wasm-bindgen-shared",
+ ]
+ 
+@@ -5204,15 +4754,6 @@ dependencies = [
   "wasm-bindgen",
  ]
  
@@ -1302,7 +1587,25 @@ index 6621a453..38521213 100644
  [[package]]
  name = "widestring"
  version = "1.2.1"
-@@ -5552,17 +5093,6 @@ version = "0.2.1"
+@@ -5271,7 +4812,7 @@ checksum = "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -5282,7 +4823,7 @@ checksum = "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -5291,17 +4832,6 @@ version = "0.2.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
  
@@ -1320,7 +1623,7 @@ index 6621a453..38521213 100644
  [[package]]
  name = "windows-result"
  version = "0.4.1"
-@@ -5587,7 +5117,7 @@ version = "0.52.0"
+@@ -5326,7 +4856,7 @@ version = "0.52.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d"
  dependencies = [
@@ -1329,7 +1632,7 @@ index 6621a453..38521213 100644
  ]
  
  [[package]]
-@@ -5596,16 +5126,7 @@ version = "0.59.0"
+@@ -5335,16 +4865,7 @@ version = "0.59.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b"
  dependencies = [
@@ -1347,7 +1650,7 @@ index 6621a453..38521213 100644
  ]
  
  [[package]]
-@@ -5623,31 +5144,14 @@ version = "0.52.6"
+@@ -5362,31 +4883,14 @@ version = "0.52.6"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
  dependencies = [
@@ -1387,7 +1690,7 @@ index 6621a453..38521213 100644
  ]
  
  [[package]]
-@@ -5656,96 +5160,48 @@ version = "0.52.6"
+@@ -5395,96 +4899,48 @@ version = "0.52.6"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
  
@@ -1484,7 +1787,61 @@ index 6621a453..38521213 100644
  [[package]]
  name = "winnow"
  version = "0.7.15"
-@@ -6037,7 +5493,7 @@ dependencies = [
+@@ -5539,7 +4995,7 @@ dependencies = [
+  "heck 0.5.0",
+  "indexmap 2.14.0",
+  "prettyplease",
+- "syn",
++ "syn 2.0.117",
+  "wasm-metadata",
+  "wit-bindgen-core",
+  "wit-component",
+@@ -5555,7 +5011,7 @@ dependencies = [
+  "prettyplease",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+  "wit-bindgen-core",
+  "wit-bindgen-rust",
+ ]
+@@ -5634,7 +5090,7 @@ checksum = "de844c262c8848816172cef550288e7dc6c7b7814b4ee56b3e1553f275f1858e"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+  "synstructure",
+ ]
+ 
+@@ -5655,7 +5111,7 @@ checksum = "70e3cd084b1788766f53af483dd21f93881ff30d7320490ec3ef7526d203bad4"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -5675,7 +5131,7 @@ checksum = "11532158c46691caf0f2593ea8358fed6bbf68a0315e80aae9bd41fbade684a1"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+  "synstructure",
+ ]
+ 
+@@ -5715,7 +5171,7 @@ checksum = "625dc425cab0dca6dc3c3319506e6593dcb08a9f387ea3b284dbd52a92c40555"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -5768,7 +5224,7 @@ dependencies = [
   "pep-508",
   "pep440_rs",
   "pubgrub",
@@ -1493,6 +1850,24 @@ index 6621a453..38521213 100644
   "rayon",
   "regex",
   "reqwest",
+@@ -5874,7 +5330,7 @@ dependencies = [
+  "proc-macro2",
+  "quote",
+  "regex",
+- "syn",
++ "syn 2.0.117",
+  "zpm-macro-helpers",
+ ]
+ 
+@@ -5882,7 +5338,7 @@ dependencies = [
+ name = "zpm-macro-helpers"
+ version = "0.0.0"
+ dependencies = [
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
 diff --git a/packages/zpm-switch/Cargo.toml b/packages/zpm-switch/Cargo.toml
 index f1be825c..c73d2380 100644
 --- a/packages/zpm-switch/Cargo.toml
