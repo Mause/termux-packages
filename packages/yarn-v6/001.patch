@@ -1929,3 +1929,33 @@ index f6f27ac3..17eeddff 100644
  
              // Connection pooling settings
              .pool_max_idle_per_host(options.network_concurrency)
+
+From 701f9bd68e108156690bc53472a718f6351d32a9 Mon Sep 17 00:00:00 2001
+From: Elliana May <me@mause.me>
+Date: Mon, 14 Dec 2026 00:10:59 +0800
+Subject: [PATCH] patch out branch
+
+---
+ packages/zpm/src/http.rs | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/packages/zpm/src/http.rs b/packages/zpm/src/http.rs
+index 17eeddff..a53b192d 100644
+--- a/packages/zpm/src/http.rs
++++ b/packages/zpm/src/http.rs
+@@ -485,10 +485,11 @@ impl HttpClient {
+                 identity_content.push(b'\n');
+                 identity_content.extend_from_slice(&key_content);
+ 
+-                let identity
+-                    = Identity::from_pem(&identity_content)?;
+-
+-                client_builder = client_builder.identity(identity);
++                // let identity
++                //     = Identity::from_pkcs8_pem(&identity_content)?;
++                //
++                // client_builder = client_builder.identity(identity);
++                unreachable!();
+             },
+ 
+             (Some(_), None) | (None, Some(_)) => {
