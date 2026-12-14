@@ -8,6 +8,7 @@ TERMUX_PKG_SRCURL="https://github.com/astral-sh/uv/archive/refs/tags/${TERMUX_PK
 TERMUX_PKG_SHA256=e1ea147eebb12721387d42b5c12f6179b9369c23bf7975ccd7dc53273abd7b61
 TERMUX_PKG_BUILD_IN_SRC=true
 TERMUX_PKG_AUTO_UPDATE=true
+TERMUX_PKG_REVISION=1
 
 termux_step_pre_configure() {
 	termux_setup_cmake
