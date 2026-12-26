@@ -1,25 +1,51 @@
+From 4d94ee1f72feb7c7014faf6f812d6d53884620dc Mon Sep 17 00:00:00 2001
+From: Elliana May <me@mause.me>
+Date: Sat, 11 Jul 2026 13:50:21 +0800
+Subject: [PATCH 1/2] override supportedPlatforms
+
+---
+ Herebyfile.mjs | 2 ++
+ 1 file changed, 2 insertions(+)
+
 diff --git a/Herebyfile.mjs b/Herebyfile.mjs
-index 47ef8dd6a9b..68dbb45a4f0 100644
+index 3a2f1835b3..747946f1b3 100644
 --- a/Herebyfile.mjs
 +++ b/Herebyfile.mjs
-@@ -1600,10 +1600,7 @@ const getPlatforms = memoize(() => {
+@@ -2493,6 +2493,8 @@ const getPlatforms = memoize(() => {
          ? platforms
          : platforms.filter(({ vsix }) => vsix);
  
--    if (!options.forRelease) {
--        supportedPlatforms = supportedPlatforms.filter(({ os, arch }) => os === process.platform && arch === process.arch);
--        assert.equal(supportedPlatforms.length, 1, "No supported platforms found");
--    }
 +  supportedPlatforms = [{ os: "android", arch: "arm64", cert: "LinuxSign" }];
- 
-     return supportedPlatforms.map(({ os, arch, cert = "LinuxSign", vsix, alpine }) => {
-         const packageBaseName = publishAsTypescript ? "typescript" : "native-preview";
-@@ -1904,8 +1901,6 @@ async function runBuildNativePreviewPackages() {
-             imports: undefined,
-             dependencies: undefined,
-             name: npmPackageName,
--            os: [nodeOs],
--            cpu: [nodeArch],
-             exports: {
-                 "./package.json": "./package.json",
-             },
++
+     if (!options.forRelease) {
+         supportedPlatforms = supportedPlatforms.filter(({ os, arch }) => os === process.platform && arch === process.arch);
+         assert.equal(supportedPlatforms.length, 1, "No supported platforms found");
+-- 
+2.98.0
+
+
+From 2119a0dcde5131a81dfb3481731ece55df19d4da Mon Sep 17 00:00:00 2001
+From: Elliana May <me@mause.me>
+Date: Mon, 3 Nov 2025 09:16:51 +0800
+Subject: [PATCH 2/2] remove specifiers
+
+---
+ Herebyfile.mjs | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/Herebyfile.mjs b/Herebyfile.mjs
+index 747946f1b3..f481289db2 100644
+--- a/Herebyfile.mjs
++++ b/Herebyfile.mjs
+@@ -2901,8 +2901,6 @@ async function buildTypeScriptPlatform({ npmDir, npmPackageName, nodeOs, nodeArc
+         imports: undefined,
+         dependencies: undefined,
+         name: npmPackageName,
+-        os: [nodeOs],
+-        cpu: [nodeArch],
+         exports: {
+             "./package.json": "./package.json",
+         },
+-- 
+2.98.0
+
