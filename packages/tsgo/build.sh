@@ -8,7 +8,6 @@ TERMUX_PKG_GIT_BRANCH="v${TERMUX_PKG_VERSION}"
 TERMUX_PKG_SRCURL=git+https://github.com/microsoft/typescript
 TERMUX_PKG_BUILD_IN_SRC=true
 TERMUX_PKG_AUTO_UPDATE=true
-TERMUX_PKG_SHA256='9f383aad117a1ad92f005f32c0acd3f0cc0947821819ba6aa64777f7f37a0cbd'
 
 termux_step_pre_configure() {
 	termux_setup_rust
