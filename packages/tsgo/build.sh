@@ -20,8 +20,8 @@ termux_step_pre_configure() {
 
 termux_step_make() {
 	npm install
-	./node_modules/.bin/hereby pack --for-release --target "$(go env GOOS)-$(go env GOARCH)"
-	# ./node_modules/.bin/hereby native-preview:pack-packages --for-release --target "$(go env GOOS)-$(go env GOARCH)"
+	./node_modules/.bin/hereby typescript:build --forRelease --target "$(go env GOOS)-$(go env GOARCH)"
+	./node_modules/.bin/hereby typescript:pack --forRelease --target "$(go env GOOS)-$(go env GOARCH)"
 }
 
 termux_step_make_install() {
