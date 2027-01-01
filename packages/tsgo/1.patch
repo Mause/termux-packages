@@ -1,0 +1,158 @@
+From 4d94ee1f72feb7c7014faf6f812d6d53884620dc Mon Sep 17 00:00:00 2001
+From: Elliana May <me@mause.me>
+Date: Sat, 11 Jul 2026 13:50:21 +0800
+Subject: [PATCH 1/5] override supportedPlatforms
+
+---
+ Herebyfile.mjs | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Herebyfile.mjs b/Herebyfile.mjs
+index 3a2f1835b3..747946f1b3 100644
+--- a/Herebyfile.mjs
++++ b/Herebyfile.mjs
+@@ -2493,6 +2493,8 @@ const getPlatforms = memoize(() => {
+         ? platforms
+         : platforms.filter(({ vsix }) => vsix);
+ 
++  supportedPlatforms = [{ os: "android", arch: "arm64", cert: "LinuxSign" }];
++
+     if (!options.forRelease) {
+         supportedPlatforms = supportedPlatforms.filter(({ os, arch }) => os === process.platform && arch === process.arch);
+         assert.equal(supportedPlatforms.length, 1, "No supported platforms found");
+-- 
+2.98.0
+
+
+From 2119a0dcde5131a81dfb3481731ece55df19d4da Mon Sep 17 00:00:00 2001
+From: Elliana May <me@mause.me>
+Date: Mon, 3 Nov 2025 09:16:51 +0800
+Subject: [PATCH 2/5] remove specifiers
+
+---
+ Herebyfile.mjs | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/Herebyfile.mjs b/Herebyfile.mjs
+index 747946f1b3..f481289db2 100644
+--- a/Herebyfile.mjs
++++ b/Herebyfile.mjs
+@@ -2901,8 +2901,6 @@ async function buildTypeScriptPlatform({ npmDir, npmPackageName, nodeOs, nodeArc
+         imports: undefined,
+         dependencies: undefined,
+         name: npmPackageName,
+-        os: [nodeOs],
+-        cpu: [nodeArch],
+         exports: {
+             "./package.json": "./package.json",
+         },
+-- 
+2.98.0
+
+
+From 9838719a465b048299f3c9b2b5af7f2c24c16048 Mon Sep 17 00:00:00 2001
+From: Elliana May <me@mause.me>
+Date: Sat, 26 Dec 2026 23:13:23 +0800
+Subject: [PATCH 3/5] list all archs
+
+---
+ Herebyfile.mjs | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/Herebyfile.mjs b/Herebyfile.mjs
+index f481289db2..3d25a9e0b3 100644
+--- a/Herebyfile.mjs
++++ b/Herebyfile.mjs
+@@ -2493,7 +2493,13 @@ const getPlatforms = memoize(() => {
+         ? platforms
+         : platforms.filter(({ vsix }) => vsix);
+ 
+-  supportedPlatforms = [{ os: "android", arch: "arm64", cert: "LinuxSign" }];
++	supportedPlatforms = [
++		{ os: "android", arch: "arm64", cert: "LinuxSign" },
++		{ os: "android", arch: "arm", cert: "LinuxSign" },
++		{ os: "android", arch: "x64", cert: "LinuxSign" },
++		{ os: "android", arch: "ia32", cert: "LinuxSign" },
++
++	];
+ 
+     if (!options.forRelease) {
+         supportedPlatforms = supportedPlatforms.filter(({ os, arch }) => os === process.platform && arch === process.arch);
+-- 
+2.98.0
+
+
+From 28c18eac4636fe31770375cde2733c95492dcb74 Mon Sep 17 00:00:00 2001
+From: Elliana May <me@mause.me>
+Date: Sun, 27 Dec 2026 00:19:15 +0800
+Subject: [PATCH 4/5] move platform decls
+
+---
+ Herebyfile.mjs | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/Herebyfile.mjs b/Herebyfile.mjs
+index 3d25a9e0b3..8cd11c7525 100644
+--- a/Herebyfile.mjs
++++ b/Herebyfile.mjs
+@@ -2417,13 +2417,14 @@ const platforms = [
+     { os: "openbsd", arch: "arm64" },
+     { os: "openbsd", arch: "x64" },
+     { os: "sunos", arch: "x64" },
++    { os: "android", arch: "arm64", cert: "LinuxSign" },
++    { os: "android", arch: "arm", cert: "LinuxSign" },
++    { os: "android", arch: "x64", cert: "LinuxSign" },
++    { os: "android", arch: "ia32", cert: "LinuxSign" },
+     // Wasm?
+ ];
+ 
+ const ignoredGoTargets = new Map([
+-    ["android/386", "Android is not a Node runtime target TypeScript supports"],
+-    ["android/amd64", "Android is not a Node runtime target TypeScript supports"],
+-    ["android/arm", "Android is not a Node runtime target TypeScript supports"],
+     ["freebsd/386", "FreeBSD is experimental in Node and limited here to mainstream 64-bit x64/arm64"],
+     ["freebsd/arm", "FreeBSD is experimental in Node and limited here to mainstream 64-bit x64/arm64"],
+     ["linux/386", "ia32 means 32-bit x86, which TypeScript does not support for native packages"],
+@@ -2493,14 +2494,6 @@ const getPlatforms = memoize(() => {
+         ? platforms
+         : platforms.filter(({ vsix }) => vsix);
+ 
+-	supportedPlatforms = [
+-		{ os: "android", arch: "arm64", cert: "LinuxSign" },
+-		{ os: "android", arch: "arm", cert: "LinuxSign" },
+-		{ os: "android", arch: "x64", cert: "LinuxSign" },
+-		{ os: "android", arch: "ia32", cert: "LinuxSign" },
+-
+-	];
+-
+     if (!options.forRelease) {
+         supportedPlatforms = supportedPlatforms.filter(({ os, arch }) => os === process.platform && arch === process.arch);
+         assert.equal(supportedPlatforms.length, 1, "No supported platforms found");
+-- 
+2.98.0
+
+
+From c4475ac010e093aaa942cdbd585cef1a46183f65 Mon Sep 17 00:00:00 2001
+From: Elliana May <me@mause.me>
+Date: Sun, 27 Dec 2026 00:19:19 +0800
+Subject: [PATCH 5/5] log
+
+---
+ Herebyfile.mjs | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Herebyfile.mjs b/Herebyfile.mjs
+index 8cd11c7525..7e110437fe 100644
+--- a/Herebyfile.mjs
++++ b/Herebyfile.mjs
+@@ -133,6 +133,7 @@ const { values: rawOptions } = parseArgs({
+  * @typedef {{ [K in keyof typeof rawOptions as {} extends Record<K, 1> ? never : K]: typeof rawOptions[K] }} Options
+  */
+ const options = /** @type {Options} */ (rawOptions);
++console.log(options)
+ 
+ // Release branches can edit this constant to publish a fixed stable version.
+ // Main publishes prerelease builds of the TypeScript package.
+-- 
+2.98.0
+
